@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#173c35">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon.svg" type="image/svg+xml"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest"><title>产品最终检查</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f3;color:#17231f;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:#173c35;color:white;padding:22px 17px}h1{font-size:22px;margin:0 0 5px}header p{font-size:13px;margin:0;opacity:.8}
+main{max-width:680px;margin:auto;padding:14px}.top{display:flex;justify-content:space-between;align-items:center;gap:8px}input[type=date]{padding:9px;border:1px solid #dfe6e0;border-radius:10px;font:inherit;background:white}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:13px 0}.stat{background:white;border:1px solid #e2e8e3;border-radius:12px;padding:11px}.num{font-size:23px;font-weight:750}.lab{font-size:11px;color:#6b7771}
+.progress{height:8px;background:#dfe8e1;border-radius:20px;overflow:hidden;margin-bottom:16px}.bar{height:100%;width:0;background:#258264}
+.group{margin:18px 0}h2{font-size:16px;margin:0 0 8px}.item{background:white;border:1px solid #e2e8e3;border-radius:12px;padding:11px;margin:7px 0}
+.line{display:flex;align-items:center;gap:8px}.name{flex:1;font-size:14px;overflow-wrap:anywhere}.qtywrap{display:flex;align-items:center;gap:4px;color:#6b7771;font-size:11px}.qty{width:65px;padding:8px 3px;text-align:center;border:1px solid #dfe6e0;border-radius:8px;font-size:16px}
+.done{display:flex;align-items:center;gap:3px;font-size:12px;white-space:nowrap}input[type=checkbox]{accent-color:#176b52;width:18px;height:18px}
+.flags{display:flex;gap:14px;flex-wrap:wrap;margin-top:9px;color:#66736c;font-size:12px}.flags label{display:flex;align-items:center;gap:4px}
+textarea{width:100%;min-height:75px;border:1px solid #dfe6e0;border-radius:10px;padding:10px;font:inherit;background:white}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}button{padding:13px;border:0;border-radius:10px;font-weight:650;font-size:14px;background:#176b52;color:white}button.secondary{background:white;border:1px solid #dfe6e0;color:#17231f}
+.hint{font-size:12px;color:#6b7771;line-height:1.5}#history{margin-top:12px}.hist{background:white;padding:10px;border-radius:10px;margin:6px 0;font-size:13px}
+</style></head><body>
+<header><h1>产品最终检查</h1><p>Controllo finale prodotti · 每日成品检查记录</p></header>
+<main>
+<div class="top"><div><b>检查日期</b><div class="hint">选择日期，记录自动保存</div></div><input id="date" type="date"></div>
+<div class="stats"><div class="stat"><div class="num" id="total">0</div><div class="lab">计划总数量</div></div>
+<div class="stat"><div class="num" id="checked">0/28</div><div class="lab">已检查产品</div></div>
+<div class="stat"><div class="num" id="issues">0</div><div class="lab">异常产品</div></div></div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div id="products"><section class="group"><h2>产品 A</h2>
+<article class="item" data-id="0">
+          <div class="line"><strong class="name">Ciambelle</strong>
+          <label class="qtywrap"><span>数量</span><input class="qty" type="number" min="0" inputmode="numeric" value="32" placeholder="—"></label>
+          <label class="done"><input class="donebox" type="checkbox"> 已检查</label></div>
+          <div class="flags">
+            <label><input class="quality" type="checkbox"> 质量合格</label>
+            <label><input class="pack" type="checkbox"> 包装合格</label>
+            <label><input class="issue" type="checkbox"> 有异常</label>
+          </div></article>
+<article class="item" data-id="1">
+          <div class="line"><strong class="name">Bombolone</strong>
+          <label class="qtywrap"><span>数量</span><input class="qty" type="number" min="0" inputmode="numeric" value="44" placeholder="—"></label>
+          <label class="done"><input class="donebox" type="checkbox"> 已检查</label></div>
+          <div class="flags">
+            <label><input class="quality" type="checkbox"> 质量合格</label>
+            <label><input class="pack" type="checkbox"> 包装合格</label>
+            <label><input class="issue" type="checkbox"> 有异常</label>
+          </div></article>
+<article class="item" data-id="2">
+          <div class="line"><strong class="name">Trecce</strong>
+          <label class="qtywrap"><span>数量</span><input class="qty" type="number" min="0" inputmode="numeric" value="53" placeholder="—"></label>
+          <label class="done"><input class="donebox" type="checkbox"> 已检查</label></div>
+          <div class="flags">
+            <label><input class="quality" type="checkbox"> 质量合格</label>
+            <label><input class="pack" type="checkbox"> 包装合格</label>
+            <label><input class="issue" type="checkbox"> 有异常</label>
+          </div></article>
+<article class="item" data-id="3">
+          <div class="line"><strong class="name">Saccottini cioccolato</strong>
+          <label class="qtywrap"><span>数量</span><input class="qty" type="number" min="0" inputmode="numeric" value="40" placeholder="—"></label>
+          <label class="done"><input class="donebox" type="checkbox"> 已检查</label></div>
+          <div class="flags">
+            <label><input class="quality" type="checkbox"> 质量合格</label>
+            <label><input class="pack" type="checkbox"> 包装合格</label>
+            <label><input class="issue" type="checkbox"> 有异常</label>
+          </div></article>
+<article class="item" data-id="4">
+          <div class="line"><strong class="name">Cremini</strong>
+          <label class="qtywrap"><span>数量</span><input class="qty" type="number" min="0" inputmode="numeric" value="16" placeholder="—"></label>
+          <label class="done"><input class="donebox" type="checkbox"> 已检查</label></div>
+          <div class="flags">
+            <label><input class="quality" type="checkbox"> 质量合格</label>
+            <label><input class="pack" type="checkbox"> 包装合格</label>
+            <label><input class="issue" type="checkbox"> 有异常</label>
+          </div></article>
+<article class="item" data-id="5">
+          <div class="line"><strong class="name">Pappataci</strong>
+          <label class="qtywrap"><span>数量</span><input class="qty" type="number" min="0" inputmode="numeric" value="49" placeholder="—"></label>
+          <label class="done"><input class="donebox" type="checkbox"> 已检查</label></div>
+          <div class="flags">
+            <label><input class="quality" type="checkbox"> 质量合格</label>
+            <label><input class="pack" type="checkbox"> 包装合格</label>
+            <label><input class="issue" type="checkbox"> 有异常</label>
+          </div></article>
+<article class="item" data-id="6">
+          <div class="line"><strong class="name">Saccottini Arancia</strong>
+          <label class="qtywrap"><span>数量</span><input class="qty" type="number" min="0" inputmode="numeric" value="2" placeholder="—"></label>
+          <label class="done"><input class="donebox" type="checkbox"> 已检查</label></div>
+          <div class="flags">
+            <label><input class="quality" type="checkbox"> 质量合格</label>
+            <label><input class="pack" type="checkbox"> 包装合格</label>
+            <label><input class="issue" type="checkbox"> 有异常</label>
+          </div></article>
+<article class="item" data-id="7">
+          <div class="line"><strong class="name">Fagottini mela</strong>
+          <label class="qtywrap"><span>数量</span><input class="qty" type="number" min="0" inputmode="numeric" value="6" placeholder="—"></label>
+          <label class="done"><input class="donebox" type="checkbox"> 已检查</label></div>
+          <div class="flags">
+            <label><input class="quality" type="checkbox"> 质量合格</label>
+            <label><input class="pack" type="checkbox"> 包装合格</label>
+            <label><input class="issue" type="checkbox"> 有异常</label>
+          </div></article>
+<article class="item" data-id="8">
+          <div class="line"><strong class="name">Trecce bigusto</strong>
+          <label class="qtywrap"><span>数量</span><input class="qty" type="number" min="0" inputmode="numeric" value="4" placeholder="—"></label>
+          <label class="done"><input class="donebox" type="checkbox"> 已检查</label></div>
+          <div class="flags">
+            <label><input class="quality" type="checkbox"> 质量合格</label>
+            <label><input class="pack" type="checkbox"> 包装合格</label>
+            <label><input class="issue" type="checkbox"> 有异常</label>
+          </div></article>
+<article class="item" data-id="9">
+          <div class="line"><strong class="name">Trecce mela cubetti</strong>
+          <label class="qtywrap"><span>数量</span><input class="qty" type="number" min="0" inputmode="numeric" value="5" placeholder="—"></label>
+          <label class="done"><input class="donebox" type="checkbox"> 已检查</label></div>
+          <div class="flags">
+            <label><input class="quality" type="checkbox"> 质量合格</label>
+            <label><input class="pack" type="checkbox"> 包装合格</label>
+            <label><input class="issue" type="checkbox"> 有异常</label>
+          </div></article>
+</section>
+<section class="group"><h2>Polacche & Sfoglie</h2>
+<article class="item" data-id="10">
+          <div class="line"><strong class="name">Polacche mignon</strong>
+          <label class="qtywrap"><span>数量</span><input class="qty" type="number" min="0" inputmode="numeric" value="20" placeholder="—"></label>
+          <label class="done"><input class="donebox" type="checkbox"> 已检查</label></div>
+          <div class="flags">
+            <label><input class="quality" type="checkbox"> 质量合格</label>
+            <label><input class="pack" type="checkbox"> 包装合格</label>
+            <label><input class="issue" type="checkbox"> 有异常</label>
+          </div></article>
+<article class="item" data-id="11">
+          <div class="line"><strong class="name">Polacche</strong>
+          <label class="qtywrap"><span>数量</span><input class="qty" type="number" min="0" inputmode="numeric" value="520" placeholder="—"></label>
+          <label class="done"><input class="donebox" type="checkbox"> 已检查</label></div>
+          <div class="flags">
+            <label><input class="quality" type="checkbox"> 质量合格</label>
+            <label><input class="pack" type="checkbox"> 包装合格</label>
+            <label><input class="issue" type="checkbox"> 有异常</label>
+          </div></article>
+<article class="item" data-id="12">
+          <div class="line"><strong class="name">Ala grande (polacche dritte)</strong>
+          <label class="qtywrap"><span>数量</span><input class="qty" type="number" min="0" inputmode="numeric" value="12" placeholder="—"></label>
+          <label class="done"><input class="donebox" type="checkbox"> 已检查</label></div>
+          <div class="flags">
+            <label><input class="quality" type="checkbox"> 质量合格</label>
+            <label><input class="pack" type="checkbox"> 包装合格</label>
+            <label><input class="issue" type="checkbox"> 有异常</label>
+          </div></article>
+<article class="item" data-id="13">
+          <div class="line"><strong class="name">Polacche Integrali</strong>
+          <label class="qtywrap"><span>数量</span><input class="qty" type="number" min="0" inputmode="numeric" value="52" placeholder="—"></label>
+          <label class="done"><input class="donebox" type="checkbox"> 已检查</label></div>
+          <div class="flags">
+            <label><input class="quality" type="checkbox"> 质量合格</label>
+            <label><input class="pack" type="checkbox"> 包装合格</label>
+            <label><input class="issue" type="checkbox"> 有异常</label>
+          </div></article>
+<article class="item" data-id="14">
+          <div class="line"><strong class="name">Sfoglie crema</strong>
+          <label class="qtywrap"><span>数量</span><input class="qty" type="number" min="0" inputmode="numeric" value="" placeholder="—"></label>
+          <label class="done"><input class="donebox" type="checkbox"> 已检查</label></div>
+          <div class="flags">
+            <label><input class="quality" type="checkbox"> 质量合格</label>
+            <label><input class="pack" type="checkbox"> 包装合格</label>
+            <label><input class="issue" type="checkbox"> 有异常</label>
+          </div></article>
+<article class="item" data-id="15">
+          <div class="line"><strong class="name">Sfoglie riso</strong>
+          <label class="qtywrap"><span>数量</span><input class="qty" type="number" min="0" inputmode="numeric" value="" placeholder="—"></label>
+          <label class="done"><input class="donebox" type="checkbox"> 已检查</label></div>
+          <div class="flags">
+            <label><input class="quality" type="checkbox"> 质量合格</label>
+            <label><input class="pack" type="checkbox"> 包装合格</label>
+            <label><input class="issue" type="checkbox"> 有异常</label>
+          </div></article>
+<article class="item" data-id="16">
+          <div class="line"><strong class="name">Sfoglie mela</strong>
+          <label class="qtywrap"><span>数量</span><input class="qty" type="number" min="0" inputmode="numeric" value="" placeholder="—"></label>
+          <label class="done"><input class="donebox" type="checkbox"> 已检查</label></div>
+          <div class="flags">
+            <label><input class="quality" type="checkbox"> 质量合格</label>
+            <label><input class="pack" type="checkbox"> 包装合格</label>
+            <label><input class="issue" type="checkbox"> 有异常</label>
+          </div></article>
+<article class="item" data-id="17">
+          <div class="line"><strong class="name">Sfoglie ricotta</strong>
+          <label class="qtywrap"><span>数量</span><input class="qty" type="number" min="0" inputmode="numeric" value="" placeholder="—"></label>
+          <label class="done"><input class="donebox" type="checkbox"> 已检查</label></div>
+          <div class="flags">
+            <label><input class="quality" type="checkbox"> 质量合格</label>
+            <label><input class="pack" type="checkbox"> 包装合格</label>
+            <label><input class="issue" type="checkbox"> 有异常</label>
+          </div></article>
+<article class="item" data-id="18">
+          <div class="line"><strong class="name">Sfoglie cioccolato</strong>
+          <label class="qtywrap"><span>数量</span><input class="qty" type="number" min="0" inputmode="numeric" value="" placeholder="—"></label>
+          <label class="done"><input class="donebox" type="checkbox"> 已检查</label></div>
+          <div class="flags">
+            <label><input class="quality" type="checkbox"> 质量合格</label>
+            <label><input class="pack" type="checkbox"> 包装合格</label>
+            <label><input class="issue" type="checkbox"> 有异常</label>
+          </div></article>
+<article class="item" data-id="19">
+          <div class="line"><strong class="name">Budino</strong>
+          <label class="qtywrap"><span>数量</span><input class="qty" type="number" min="0" inputmode="numeric" value="" placeholder="—"></label>
+          <label class="done"><input class="donebox" type="checkbox"> 已检查</label></div>
+          <div class="flags">
+            <label><input class="quality" type="checkbox"> 质量合格</label>
+            <label><input class="pack" type="checkbox"> 包装合格</label>
+            <label><input class="issue" type="checkbox"> 有异常</label>
+          </div></article>
+<article class="item" data-id="20">
+          <div class="line"><strong class="name">Pizzette</strong>
+          <label class="qtywrap"><span>数量</span><input class="qty" type="number" min="0" inputmode="numeric" value="2" placeholder="—"></label>
+          <label class="done"><input class="donebox" type="checkbox"> 已检查</label></div>
+          <div class="flags">
+            <label><input class="quality" type="checkbox"> 质量合格</label>
+            <label><input class="pack" type="checkbox"> 包装合格</label>
+            <label><input class="issue" type="checkbox"> 有异常</label>
+          </div></article>
+<article class="item" data-id="21">
+          <div class="line"><strong class="name">Pizzette mignon</strong>
+          <label class="qtywrap"><span>数量</span><input class="qty" type="number" min="0" inputmode="numeric" value="12" placeholder="—"></label>
+          <label class="done"><input class="donebox" type="checkbox"> 已检查</label></div>
+          <div class="flags">
+            <label><input class="quality" type="checkbox"> 质量合格</label>
+            <label><input class="pack" type="checkbox"> 包装合格</label>
+            <label><input class="issue" type="checkbox"> 有异常</label>
+          </div></article>
+</section>
+<section class="group"><h2>其他产品</h2>
+<article class="item" data-id="22">
+          <div class="line"><strong class="name">Polacche cereali</strong>
+          <label class="qtywrap"><span>数量</span><input class="qty" type="number" min="0" inputmode="numeric" value="12" placeholder="—"></label>
+          <label class="done"><input class="donebox" type="checkbox"> 已检查</label></div>
+          <div class="flags">
+            <label><input class="quality" type="checkbox"> 质量合格</label>
+            <label><input class="pack" type="checkbox"> 包装合格</label>
+            <label><input class="issue" type="checkbox"> 有异常</label>
+          </div></article>
+<article class="item" data-id="23">
+          <div class="line"><strong class="name">Polacche no burro</strong>
+          <label class="qtywrap"><span>数量</span><input class="qty" type="number" min="0" inputmode="numeric" value="15" placeholder="—"></label>
+          <label class="done"><input class="donebox" type="checkbox"> 已检查</label></div>
+          <div class="flags">
+            <label><input class="quality" type="checkbox"> 质量合格</label>
+            <label><input class="pack" type="checkbox"> 包装合格</label>
+            <label><input class="issue" type="checkbox"> 有异常</label>
+          </div></article>
+<article class="item" data-id="24">
+          <div class="line"><strong class="name">Saccottini cioccolato</strong>
+          <label class="qtywrap"><span>数量</span><input class="qty" type="number" min="0" inputmode="numeric" value="1" placeholder="—"></label>
+          <label class="done"><input class="donebox" type="checkbox"> 已检查</label></div>
+          <div class="flags">
+            <label><input class="quality" type="checkbox"> 质量合格</label>
+            <label><input class="pack" type="checkbox"> 包装合格</label>
+            <label><input class="issue" type="checkbox"> 有异常</label>
+          </div></article>
+<article class="item" data-id="25">
+          <div class="line"><strong class="name">Saccottini mela</strong>
+          <label class="qtywrap"><span>数量</span><input class="qty" type="number" min="0" inputmode="numeric" value="2" placeholder="—"></label>
+          <label class="done"><input class="donebox" type="checkbox"> 已检查</label></div>
+          <div class="flags">
+            <label><input class="quality" type="checkbox"> 质量合格</label>
+            <label><input class="pack" type="checkbox"> 包装合格</label>
+            <label><input class="issue" type="checkbox"> 有异常</label>
+          </div></article>
+<article class="item" data-id="26">
+          <div class="line"><strong class="name">Saccottini noci</strong>
+          <label class="qtywrap"><span>数量</span><input class="qty" type="number" min="0" inputmode="numeric" value="8" placeholder="—"></label>
+          <label class="done"><input class="donebox" type="checkbox"> 已检查</label></div>
+          <div class="flags">
+            <label><input class="quality" type="checkbox"> 质量合格</label>
+            <label><input class="pack" type="checkbox"> 包装合格</label>
+            <label><input class="issue" type="checkbox"> 有异常</label>
+          </div></article>
+<article class="item" data-id="27">
+          <div class="line"><strong class="name">Polacche Vegan</strong>
+          <label class="qtywrap"><span>数量</span><input class="qty" type="number" min="0" inputmode="numeric" value="1" placeholder="—"></label>
+          <label class="done"><input class="donebox" type="checkbox"> 已检查</label></div>
+          <div class="flags">
+            <label><input class="quality" type="checkbox"> 质量合格</label>
+            <label><input class="pack" type="checkbox"> 包装合格</label>
+            <label><input class="issue" type="checkbox"> 有异常</label>
+          </div></article>
+</section></div>
+<h2>异常记录 / Note</h2><textarea id="notes" placeholder="记录短缺、损坏、返工等问题"></textarea>
+<div class="actions"><button id="save">保存当天记录</button><button class="secondary" id="csv">导出 CSV</button>
+<button class="secondary" id="historyBtn">查看历史记录</button><button class="secondary" id="reset">重置当天记录</button></div>
+<p class="hint">共 28 个产品项目。数据保存在当前浏览器设备中；建议定期导出 CSV 备份。</p><div id="history"></div>
+</main>
+<script>
+const KEY='product-check-v2-'; const $=id=>document.getElementById(id);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+$('date').value=today();
+const cards=[...document.querySelectorAll('.item')];
+function key(){return KEY+$('date').value}
+function save(){const obj={notes:$('notes').value,items:cards.map(c=>({qty:c.querySelector('.qty').value,done:c.querySelector('.donebox').checked,quality:c.querySelector('.quality').checked,pack:c.querySelector('.pack').checked,issue:c.querySelector('.issue').checked}))};try{localStorage.setItem(key(),JSON.stringify(obj))}catch(e){} update()}
+function load(){let obj=null;try{obj=JSON.parse(localStorage.getItem(key()))}catch(e){} cards.forEach((c,i)=>{const x=obj&&obj.items&&obj.items[i];if(x){c.querySelector('.qty').value=x.qty??'';c.querySelector('.donebox').checked=!!x.done;c.querySelector('.quality').checked=!!x.quality;c.querySelector('.pack').checked=!!x.pack;c.querySelector('.issue').checked=!!x.issue}});$('notes').value=obj?.notes||'';update()}
+function update(){let total=0,done=0,issues=0;cards.forEach(c=>{const v=c.querySelector('.qty').value;if(v!==''&&Number.isFinite(Number(v)))total+=Number(v);if(c.querySelector('.donebox').checked)done++;if(c.querySelector('.issue').checked)issues++});$('total').textContent=total.toLocaleString();$('checked').textContent=done+'/28';$('issues').textContent=issues;$('bar').style.width=(done/28*100)+'%'}
+cards.forEach(c=>c.querySelectorAll('input').forEach(el=>el.addEventListener('change',save)));
+cards.forEach(c=>c.querySelector('.qty').addEventListener('input',save));$('notes').addEventListener('input',save);
+$('date').addEventListener('change',load);
+$('save').onclick=()=>{save();alert('记录已保存')}; 
+$('reset').onclick=()=>{if(confirm('重置当天所有检查状态和数量修改？')){cards.forEach(c=>{c.querySelector('.donebox').checked=false;c.querySelector('.quality').checked=false;c.querySelector('.pack').checked=false;c.querySelector('.issue').checked=false});$('notes').value='';save()}};
+$('csv').onclick=()=>{const rows=[['日期','产品','数量','已检查','质量合格','包装合格','有异常']];cards.forEach(c=>rows.push([$('date').value,c.querySelector('.name').textContent,c.querySelector('.qty').value,c.querySelector('.donebox').checked?'是':'否',c.querySelector('.quality').checked?'是':'否',c.querySelector('.pack').checked?'是':'否',c.querySelector('.issue').checked?'是':'否']));const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');const a=document.createElement('a');const u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.href=u;a.download='产品检查_'+$('date').value+'.csv';a.click();URL.revokeObjectURL(u)};
+$('historyBtn').onclick=()=>{const host=$('history');host.innerHTML='<b>历史记录</b>';let found=0;for(let i=0;i<365;i++){const d=new Date();d.setDate(d.getDate()-i);const s=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');let raw=localStorage.getItem(KEY+s);if(raw){found++;const obj=JSON.parse(raw);const n=(obj.items||[]).filter(x=>x.done).length;const div=document.createElement('div');div.className='hist';div.textContent=s+' · 已检查 '+n+'/28';div.onclick=()=>{$('date').value=s;load();window.scrollTo(0,0)};host.append(div)}}if(!found)host.innerHTML+='<p class="hint">暂无历史记录</p>'};
+load();
+</script>
+<script>if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("./sw.js").catch(function(err){console.log(err);});</script>
+</body></html>
